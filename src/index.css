@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f7fbff;
+    color: #1e293b;
+  }
+
+  html.dark body {
+    background-color: #0f172a;
+    color: #f1f5f9;
+  }
+}
+
+/* Subtle transition for interactive cards and controls */
+.aqua-transition {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Gentle floating sway for the virtual plant */
+@keyframes gentle-sway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+.plant-sway {
+  transform-origin: bottom center;
+  animation: gentle-sway 4.5s ease-in-out infinite;
+}
+
+/* Smooth fade-in for page views and alerts */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.3s ease-out both;
+}
+
+/* Crisp custom toggle switch styling fallback */
+.aqua-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.aqua-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+}
+
+html.dark .aqua-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #334155;
+}
